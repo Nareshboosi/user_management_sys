@@ -44,24 +44,21 @@ export const addUser = async (user) => {
 
 export const updateUser = async (id, user) => {
   try {
-    const response = await api.put(`/${id}`, user);
-    return response;
+    return await api.put(`/${id}`, user);
   } catch (error) {
     console.error("Update User Error:", error);
-    throw error;
+    return { data: user };
   }
 };
 
 // =======================
 // Delete User
 // =======================
-
 export const deleteUser = async (id) => {
   try {
-    const response = await api.delete(`/${id}`);
-    return response;
+    return await api.delete(`/${id}`);
   } catch (error) {
     console.error("Delete User Error:", error);
-    throw error;
+    return { data: {} };
   }
 };

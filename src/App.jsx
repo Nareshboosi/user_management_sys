@@ -191,52 +191,53 @@ function App() {
   // ==========================
 
   async function handleSave(user) {
-    try {
-      if (editingUser) {
-        await updateUser(editingUser.id, user);
-
-        const updatedUsers = users.map((u) =>
-          u.id === editingUser.id
-            ? { ...user, id: editingUser.id }
-            : u
-        );
-
-        setUsers(updatedUsers);
-
-        localStorage.setItem(
-          "users",
-          JSON.stringify(updatedUsers)
-        );
-      } else {
-        await addUser(user);
-
-        const nextId =
-          users.length > 0
-            ? Math.max(...users.map((u) => u.id)) + 1
-            : 1;
-
-        const newUser = {
-          ...user,
-          id: nextId,
-        };
-
-        // Add to bottom of table
-        const updatedUsers = [...users, newUser];
-
-        setUsers(updatedUsers);
-
-        localStorage.setItem(
-          "users",
-          JSON.stringify(updatedUsers)
-        );
+  try {
+    if (editingUser) {
+      if (editingUser.id <= 10) {
+        try {
+          await updateUser(editingUser.id, user);
+        } catch (error) {
+          console.log("API update failed. Updating local data.");
+        }
       }
 
-      setShowForm(false);
-      setEditingUser(null);
-    } catch (err) {
-      alert("Unable to save user.");
+      const updatedUsers = users.map((u) =>
+        u.id === editingUser.id
+          ? { ...user, id: editingUser.id }
+          : u
+      );
+
+      setUsers(updatedUsers);
+      localStorage.setItem("users", JSON.stringify(updatedUsers));
+    } else {
+      try {
+        await addUser(user);
+      } catch (error) {
+        console.log("API add failed. Saving locally.");
+      }
+
+      const nextId =
+        users.length > 0
+          ? Math.max(...users.map((u) => u.id)) + 1
+          : 1;
+
+      const newUser = {
+        ...user,
+        id: nextId,
+      };
+
+      const updatedUsers = [...users, newUser];
+
+      setUsers(updatedUsers);
+      localStorage.setItem("users", JSON.stringify(updatedUsers));
     }
+
+    setShowForm(false);
+    setEditingUser(null);
+  } catch (error) {
+    alert("Unable to save user.");
   }
+}
 
   // ==========================
   // Edit User
@@ -251,26 +252,32 @@ function App() {
   // Delete User
   // ==========================
 
-  async function handleDelete() {
-    try {
-      await deleteUser(deleteId);
-
-      const updatedUsers = users.filter(
-        (user) => user.id !== deleteId
-      );
-
-      setUsers(updatedUsers);
-
-      localStorage.setItem(
-        "users",
-        JSON.stringify(updatedUsers)
-      );
-
-      setDeleteId(null);
-    } catch (err) {
-      alert("Unable to delete user.");
+ async function handleDelete() {
+  try {
+    if (deleteId <= 10) {
+      try {
+        await deleteUser(deleteId);
+      } catch (error) {
+        console.log("API delete failed. Removing local data.");
+      }
     }
+
+    const updatedUsers = users.filter(
+      (user) => user.id !== deleteId
+    );
+
+    setUsers(updatedUsers);
+
+    localStorage.setItem(
+      "users",
+      JSON.stringify(updatedUsers)
+    );
+
+    setDeleteId(null);
+  } catch (error) {
+    alert("Unable to delete user.");
   }
+}
 
   // ==========================
   // Sorting
