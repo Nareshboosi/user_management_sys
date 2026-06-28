@@ -279,10 +279,6 @@ function App() {
   }
 }
 
-  // ==========================
-  // Sorting
-  // ==========================
-
   function handleSort(field) {
     if (sortField === field) {
       setSortOrder(

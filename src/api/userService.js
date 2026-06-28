@@ -38,9 +38,7 @@ export const addUser = async (user) => {
   }
 };
 
-// =======================
-// Update User
-// =======================
+
 
 export const updateUser = async (id, user) => {
   try {
@@ -51,9 +49,7 @@ export const updateUser = async (id, user) => {
   }
 };
 
-// =======================
-// Delete User
-// =======================
+
 export const deleteUser = async (id) => {
   try {
     return await api.delete(`/${id}`);
